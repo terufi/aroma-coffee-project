@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0; font-family: system-ui, -apple-system, sans-serif;
+    background: #faf6ef; color: #2c1e12; line-height: 1.5;
+}
+.site-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px; border-bottom: 2px solid #e2cfbc; background: #fff;
+}
+.brand { font-weight: bold; font-size: 1.5rem; text-decoration: none; color: #2c1e12; }
+.site-header nav { display: flex; gap: 16px; align-items: center; }
+.site-header nav a { text-decoration: none; color: #7e5a3b; }
+.container { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
+
+.message { padding: 10px; background: #e8f3ea; border-radius: 6px; margin-bottom: 16px; }
+.filters-form { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.filters-form input, .filters-form select, .filters-form button {
+    padding: 8px 12px; border: 1px solid #e2cfbc; border-radius: 6px; font-size: 1rem;
+}
+.filters-form button { background: #3a6b47; color: white; cursor: pointer; border: none; }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.product-card { background: #fff; padding: 16px; border-radius: 8px; border: 1px solid #e2cfbc; }
+.product-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.product-card h2 a { text-decoration: none; color: #2c1e12; }
+.muted { color: #7e5a3b; font-size: 0.9rem; }
+.price { font-size: 1.3rem; font-weight: bold; margin: 10px 0; }
+.stock { font-size: 0.85rem; color: #7e5a3b; }
+.add-form { display: flex; gap: 8px; }
+.add-form input { width: 60px; padding: 6px; border: 1px solid #e2cfbc; border-radius: 4px; }
+.add-form button { background: #2c1e12; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+
+.cart-table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 20px; }
+.cart-table th, .cart-table td { padding: 12px; border-bottom: 1px solid #e2cfbc; text-align: left; }
+.checkout-form { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
+.checkout-form input, .checkout-form button { padding: 10px; border-radius: 6px; border: 1px solid #e2cfbc; }
+.checkout-form button { background: #3a6b47; color: white; border: none; cursor: pointer; }

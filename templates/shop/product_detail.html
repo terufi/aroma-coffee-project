@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="product-detail">
+    <h1>{{ product.name }}</h1>
+    <p class="muted">{{ product.category.name }} · {{ product.get_roast_display }} · {{ product.volume }}</p>
+    <p class="price">{{ product.price }} ₽</p>
+    <p>{{ product.description|default:"Описание пока отсутствует." }}</p>
+    
+    <form method="post" action="{% url 'shop:cart_add' product.id %}">
+        {% csrf_token %}
+        <input type="number" name="qty" value="1" min="1" max="{{ product.stock }}">
+        <button type="submit">Добавить в корзину</button>
+    </form>
+</div>
+
+<hr>
+
+<!-- Отзывы -->
+<h3>Отзывы</h3>
+<div class="reviews">
+    {% for r in reviews %}
+        <div class="review">
+            <strong>{{ r.author.username }}</strong> ({{ r.rating }}/5)
+            <p>{{ r.text }}</p>
+            <small>{{ r.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+    {% empty %}
+        <p>Отзывов пока нет.</p>
+    {% endfor %}
+</div>
+
+<!-- Форма отзыва (только для авторизованных) -->
+{% if user.is_authenticated %}
+    <h4>Оставить отзыв</h4>
+    <form method="post" class="review-form">
+        {% csrf_token %}
+        <label>Оценка:
+            <select name="rating">
+                <option value="5">5</option>
+                <option value="4">4</option>
+                <option value="3">3</option>
+                <option value="2">2</option>
+                <option value="1">1</option>
+            </select>
+        </label>
+        <textarea name="text" rows="3" placeholder="Ваш отзыв..." required></textarea>
+        <button type="submit">Отправить</button>
+    </form>
+{% else %}
+    <p><a href="{% url 'accounts:login' %}">Войдите</a>, чтобы оставить отзыв.</p>
+{% endif %}
+{% endblock %}

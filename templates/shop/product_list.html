@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог кофе</h1>
+
+<!-- Форма поиска и фильтров -->
+<form method="get" class="filters-form">
+    <input type="text" name="q" placeholder="Поиск..." value="{{ current_q }}">
+    
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if current_category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="roast">
+        <option value="">Любая обжарка</option>
+        <option value="light" {% if current_roast == 'light' %}selected{% endif %}>Светлая</option>
+        <option value="medium" {% if current_roast == 'medium' %}selected{% endif %}>Средняя</option>
+        <option value="dark" {% if current_roast == 'dark' %}selected{% endif %}>Тёмная</option>
+    </select>
+
+    <select name="sort">
+        <option value="name" {% if current_sort == 'name' %}selected{% endif %}>По названию</option>
+        <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Сначала дешевле</option>
+        <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Сначала дороже</option>
+    </select>
+
+    <button type="submit">Применить</button>
+</form>
+
+<!-- Сетка товаров -->
+<div class="product-grid">
+    {% for p in products %}
+        <div class="product-card">
+            <h2><a href="{% url 'shop:product_detail' p.slug %}">{{ p.name }}</a></h2>
+            <p class="muted">{{ p.category.name }} · {{ p.get_roast_display }} · {{ p.volume }}</p>
+            <p class="price">{{ p.price }} ₽</p>
+            <p class="stock">В наличии: {{ p.stock }} шт.</p>
+            <form method="post" action="{% url 'shop:cart_add' p.id %}" class="add-form">
+                {% csrf_token %}
+                <input type="number" name="qty" value="1" min="1" max="{{ p.stock }}">
+                <button type="submit">В корзину</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>По вашему запросу ничего не найдено.</p>
+    {% endfor %}
+</div>
+{% endblock %}
