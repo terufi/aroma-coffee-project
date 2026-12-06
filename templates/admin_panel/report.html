@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Выгрузка отчёта в Excel</h1>
+<p>Выберите таблицы и поля, которые хотите включить в отчёт.</p>
+
+<form method="get" action="{% url 'shop:report_download' %}">
+    {% for key, cfg in schema.items %}
+        <fieldset style="margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px;">
+            <legend><strong><label><input type="checkbox" name="tables" value="{{ key }}"> {{ cfg.label }}</label></strong></legend>
+            
+            <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;">
+                {% for field, label in cfg.fields.items %}
+                    <label style="font-size: 0.9rem; cursor: pointer;">
+                        <input type="checkbox" name="fields_{{ key }}" value="{{ field }}"> {{ label }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+    {% endfor %}
+    <button type="submit" style="padding: 10px 20px; background: #3a6b47; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer;">
+        Скачать .xlsx
+    </button>
+</form>
+{% endblock %}
