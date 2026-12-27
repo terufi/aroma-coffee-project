@@ -5,3 +5,7 @@ staticfiles/
 media/
 pgdata/
 .venv/
+.coverage
+htmlcov/
+.coverage.*
+*.sqlite3

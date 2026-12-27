@@ -1,0 +1,9 @@
+[run]
+branch = True
+source = accounts, shop, core
+omit =
+    */migrations/*
+    */__init__.py
+
+[report]
+show_missing = True
