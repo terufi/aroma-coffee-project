@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Выгрузка отчёта в Excel</h1>
-<p>Выберите таблицы и поля, которые хотите включить в отчёт.</p>
+<p>Выберите таблицы и не менее одного поля для каждой выбранной таблицы.</p>
 
 <form method="get" action="{% url 'shop:report_download' %}">
     {% for key, cfg in schema.items %}

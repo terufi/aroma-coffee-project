@@ -3,7 +3,7 @@
 <h1>Корзина</h1>
 
 {% if items %}
-    <table class="cart-table">
+    <div class="table-wrap"><table class="cart-table">
         <tr>
             <th>Товар</th>
             <th>Кол-во</th>
@@ -16,19 +16,17 @@
                 <td>{{ item.qty }}</td>
                 <td>{{ item.line_total }} ₽</td>
                 <td>
-                    <a href="{% url 'shop:cart_remove' item.product.id %}" class="link">Удалить</a>
+                    <form method="post" action="{% url 'shop:cart_remove' item.product.id %}">{% csrf_token %}<button type="submit" class="link">Удалить</button></form>
                 </td>
             </tr>
         {% endfor %}
-    </table>
+    </table></div>
     <h3>Итого: {{ total }} ₽</h3>
 
     <h4>Оформление заказа</h4>
     <form method="post" action="{% url 'shop:checkout' %}" class="checkout-form">
         {% csrf_token %}
-        <input type="text" name="name" placeholder="Ваше имя" value="{{ user.username }}" required>
-        <input type="tel" name="phone" placeholder="Телефон" required>
-        <input type="text" name="address" placeholder="Адрес доставки" required>
+        {{ checkout_form.as_p }}
         <button type="submit">Оформить заказ</button>
     </form>
 {% else %}

@@ -10,7 +10,7 @@ class SecurityHeadersMiddleware:
             "default-src 'self'; "
             "img-src 'self' data:; "
             "style-src 'self' 'unsafe-inline'; "
-            "script-src 'self' 'unsafe-inline';"
+            "script-src 'self';"
         )
         response["Referrer-Policy"] = "same-origin"
         return response

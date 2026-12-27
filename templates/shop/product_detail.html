@@ -34,16 +34,7 @@
     <h4>Оставить отзыв</h4>
     <form method="post" class="review-form">
         {% csrf_token %}
-        <label>Оценка:
-            <select name="rating">
-                <option value="5">5</option>
-                <option value="4">4</option>
-                <option value="3">3</option>
-                <option value="2">2</option>
-                <option value="1">1</option>
-            </select>
-        </label>
-        <textarea name="text" rows="3" placeholder="Ваш отзыв..." required></textarea>
+        {{ review_form.as_p }}
         <button type="submit">Отправить</button>
     </form>
 {% else %}

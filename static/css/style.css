@@ -35,3 +35,25 @@ body {
 .checkout-form { display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
 .checkout-form input, .checkout-form button { padding: 10px; border-radius: 6px; border: 1px solid #e2cfbc; }
 .checkout-form button { background: #3a6b47; color: white; border: none; cursor: pointer; }
+/* Адаптивное отображение и единый стиль форм. */
+.site-header nav { flex-wrap: wrap; }
+.account-form, .review-form { max-width: 440px; }
+.account-form input, .review-form input, .review-form select,
+.review-form textarea, .checkout-form input { width: 100%; max-width: 100%; padding: 8px; border: 1px solid #e2cfbc; border-radius: 6px; }
+.account-form label, .review-form label, .checkout-form label { display: block; }
+.account-form button, .review-form button, .product-detail button { background: #3a6b47; color: white; border: 0; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+.errorlist, .message.error { color: #8b2525; }
+.message.error { background: #fce7e7; }
+.link { background: none; border: 0; color: #7e5a3b; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.inline { display: inline; }
+.table-wrap { overflow-x: auto; }
+fieldset { min-width: 0; }
+.product-card, .review, .product-detail, .account-form { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .site-header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+    .site-header nav { gap: 10px; }
+    .container { padding: 0 12px; }
+    .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+    .filters-form > * { width: 100%; min-width: 0; }
+    .cart-table th, .cart-table td { padding: 6px; }
+}

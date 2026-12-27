@@ -1,10 +1,11 @@
+from datetime import datetime
 from io import BytesIO
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpResponse
 from django.shortcuts import render
 from openpyxl import Workbook
 from openpyxl.styles import Font
-from .models import Category, Order, OrderItem, Product, Review
+from .models import Order, Product, Review
 
 # Белый список: какие модели и поля разрешено выгружать (защита от SQL-инъекций)
 REPORT_SCHEMA = {
@@ -48,12 +49,14 @@ def report_download(request):
     wb = Workbook()
     wb.remove(wb.active)
 
-    for key in tables:
+    for key in dict.fromkeys(tables):
         cfg = REPORT_SCHEMA.get(key)
         if not cfg:
-            continue
+            return HttpResponse("Недопустимая таблица", status=400)
         allowed = cfg["fields"]
-        chosen = [f for f in request.GET.getlist(f"fields_{key}") if f in allowed] or list(allowed)
+        chosen = list(dict.fromkeys(request.GET.getlist(f"fields_{key}")))
+        if not chosen or any(field not in allowed for field in chosen):
+            return HttpResponse("Выберите разрешённые поля для каждой таблицы", status=400)
         ws = wb.create_sheet(title=cfg["label"][:31])
         ws.append([allowed[f] for f in chosen])
         for cell in ws[1]:
@@ -64,11 +67,15 @@ def report_download(request):
             # ИСПРАВЛЕНИЕ: Убираем часовой пояс из дат, так как Excel его не понимает
             clean_row = []
             for val in row:
-                if hasattr(val, "tzinfo") and val.tzinfo is not None:
+                if isinstance(val, datetime) and val.tzinfo is not None:
                     clean_row.append(val.replace(tzinfo=None))
                 else:
                     clean_row.append(val)
             ws.append(clean_row)
+            # Текст, начинающийся с "=", не должен выполняться как формула Excel.
+            for cell, value in zip(ws[ws.max_row], clean_row):
+                if isinstance(value, str):
+                    cell.data_type = "s"
 
     if not wb.sheetnames:
         return HttpResponse("Не выбрано ни одной таблицы", status=400)

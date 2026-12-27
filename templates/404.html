@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Страница не найдена</h1>
+<p>Запрошенная страница не существует.</p>
+<a href="{% url 'shop:product_list' %}">Вернуться в каталог</a>
+{% endblock %}

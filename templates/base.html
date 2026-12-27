@@ -17,6 +17,7 @@
             <a href="{% url 'accounts:profile' %}">{{ user.username }}</a>
             {% if user.is_staff %}
                 <a href="{% url 'shop:report' %}">Отчёты</a>
+                <a href="{% url 'admin:index' %}">Админ-панель</a>
             {% endif %}
             <form method="post" action="{% url 'accounts:logout' %}" class="inline">
                 {% csrf_token %}<button type="submit" class="link">Выйти</button>
@@ -29,7 +30,7 @@
 </header>
 <main class="container">
     {% for message in messages %}
-        <div class="message">{{ message }}</div>
+        <div class="message {{ message.tags }}">{{ message }}</div>
     {% endfor %}
     {% block content %}{% endblock %}
 </main>

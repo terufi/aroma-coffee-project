@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<p>Пользователь: {{ user.username }}</p>
+<p>Роль: {{ user.get_role_display }}</p>
+<p>Email: {{ user.email|default:"Не указан" }}</p>
+<p>Телефон: {{ user.phone|default:"Не указан" }}</p>
+{% endblock %}

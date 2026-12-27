@@ -24,6 +24,7 @@
         <option value="name" {% if current_sort == 'name' %}selected{% endif %}>По названию</option>
         <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Сначала дешевле</option>
         <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Сначала дороже</option>
+        <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Сначала новые</option>
     </select>
 
     <button type="submit">Применить</button>
